@@ -5,13 +5,11 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import fcntl
 import re
-import struct
 import sys
-import termios
 import time
 from datetime import timedelta
+from shutil import get_terminal_size
 
 import click
 from click.types import convert_type
@@ -46,15 +44,9 @@ def prompt_pass(prompt='Password', min_length=8, confirm=True):
         return password
 
 
-def terminal_size():
-    stream = sys.stderr
-    h, w, _hp, _wp = struct.unpack(b'HHHH', fcntl.ioctl(stream, termios.TIOCGWINSZ, struct.pack(b'HHHH', 0, 0, 0, 0)))
-    return w, h
-
-
 def clear_line():
     """Clear the current line in the terminal."""
-    print('\r', ' ' * terminal_size()[0], '\r', end='', sep='')
+    print('\r', ' ' * get_terminal_size().columns, '\r', end='', sep='')
 
 
 def verbose_iterator(iterable, total, get_id=None, get_title=None, print_every=10, print_total_time=False):
@@ -67,7 +59,7 @@ def verbose_iterator(iterable, total, get_id=None, get_title=None, print_every=1
     :param print_every: after which number of items to update the progress
     :param print_total_time: whether to print the total time spent at the end
     """
-    term_width = terminal_size()[0]
+    term_width = get_terminal_size().columns
     start_time = time.time()
     fmt = cformat(
         '[%{cyan!}{:6}%{reset}/%{cyan}{}%{reset}  %{yellow!}{:.3f}%{reset}%  %{green!}{}%{reset}]  {:>8}  %{grey!}{}'

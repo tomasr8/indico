@@ -5,7 +5,6 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-import fcntl
 import logging.handlers
 import os
 import pickle
@@ -13,8 +12,8 @@ import pprint
 import re
 import signal
 import struct
-import termios
 import textwrap
+from shutil import get_terminal_size
 from socketserver import StreamRequestHandler, ThreadingTCPServer
 from threading import Lock
 
@@ -134,14 +133,9 @@ class LogRecordSocketReceiver(ThreadingTCPServer):
         return re.compile(f'^{regex}$')
 
 
-def terminal_size():
-    h, w, _hp, _wp = struct.unpack(b'HHHH', fcntl.ioctl(0, termios.TIOCGWINSZ, struct.pack(b'HHHH', 0, 0, 0, 0)))
-    return w, h
-
-
 def print_linesep(double=False, color=None):
     char = '\N{BOX DRAWINGS DOUBLE HORIZONTAL}' if double else '\N{BOX DRAWINGS LIGHT HORIZONTAL}'
-    sep = terminal_size()[0] * char
+    sep = get_terminal_size().columns * char
     if color is None:
         print(sep)
     else:
