@@ -26,7 +26,7 @@ class SurveyNumberField(NumberField, SurveyField):
             counter[answer.data] += 1
         if not counter:
             return
-        total_answers = sum(counter.values())
+        total_answers = counter.total()
         results = {'total': sum(counter.elements()),
                    'max': max(counter.elements()),
                    'min': min(counter.elements()),
@@ -43,7 +43,7 @@ class SurveyBoolField(BoolField, SurveyField):
             counter[answer.data] += 1
         if not counter:
             return
-        total = sum(counter.values())
+        total = counter.total()
         return {'total': total,
                 'absolute': {_('Yes'): counter[True], _('No'): counter[False]},
                 'relative': {_('Yes'): counter[True] / total, _('No'): counter[False] / total}}
