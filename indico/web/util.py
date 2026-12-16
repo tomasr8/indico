@@ -412,7 +412,7 @@ def get_request_user():
     if g.get('current_api_user'):
         return None, None
 
-    current_exc = sys.exc_info()[1]
+    current_exc = sys.exception()
     rh = type(g.rh) if 'rh' in g else None
 
     if getattr(rh, '_DISABLE_CORE_AUTH', False):

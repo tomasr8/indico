@@ -48,7 +48,7 @@ def handle_sqlalchemy_database_error():
                                that enforce consistenct
     :raise DatabaseError: any other database error is simply re-raised
     """
-    exc = sys.exc_info()[1]
+    exc = sys.exception()
     if exc.orig.pgcode is None or not exc.orig.pgcode.startswith('INDX'):
         # not an indico exception
         raise  # noqa: PLE0704
