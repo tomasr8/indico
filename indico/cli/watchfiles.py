@@ -65,7 +65,7 @@ class IndicoFilter(DefaultFilter):
         # we don't have control over which build backend other people use
         if '/build/' in path or path.endswith('/build'):
             path_obj = Path(path)
-            if (list(path_obj.parents)[-path_obj.parts.index('build')] / 'pyproject.toml').exists():
+            if (path_obj.parents[-path_obj.parts.index('build')] / 'pyproject.toml').exists():
                 return False
 
         return super().__call__(change, path)
