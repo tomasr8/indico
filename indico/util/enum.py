@@ -5,13 +5,7 @@
 # modify it under the terms of the MIT License; see the
 # LICENSE file for more details.
 
-from enum import Enum
-
-
-try:
-    from enum import ReprEnum
-except ImportError:  # python<3.11
-    ReprEnum = Enum
+from enum import Enum, ReprEnum
 
 
 class _IndicoEnumMixin:
