@@ -114,7 +114,7 @@ class IndicoModel(Model):
         return obj
 
     @classmethod
-    def get_or_404(cls, oid, is_deleted=None):
+    def get_or_404(cls, oid, is_deleted: bool | None = None) -> Self:
         """Get an object based on its primary key, raising a 404 if not found.
 
         :param oid: The primary key of the object
