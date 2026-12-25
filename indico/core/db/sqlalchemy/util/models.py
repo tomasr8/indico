@@ -8,7 +8,7 @@
 import os
 from copy import copy
 from importlib import import_module
-from typing import Self
+from typing import TYPE_CHECKING, Self
 
 from flask import g
 from flask_sqlalchemy.model import Model

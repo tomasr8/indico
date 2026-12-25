@@ -9,6 +9,7 @@ import sys
 from contextlib import contextmanager
 from functools import partial
 from threading import get_ident
+from typing import TYPE_CHECKING, Final
 
 from flask import g
 from flask_sqlalchemy import SQLAlchemy
@@ -67,10 +68,11 @@ def _after_commit(*args, **kwargs):
 
 
 class IndicoSQLAlchemy(SQLAlchemy):
-    Model: type[IndicoModel]
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        if TYPE_CHECKING:
+            # ty only accepts an actual class as a base class, not `type[IndicoModel]`
+            self.Model: Final = IndicoModel
         self.m = type('_Models', (object,), {})
 
     def _make_session_factory(self, *args, **kwargs):
