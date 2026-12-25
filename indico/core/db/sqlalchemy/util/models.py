@@ -93,6 +93,12 @@ class IndicoModel(Model):
     allow_relationship_preloading = False
     query_class = IndicoBaseQuery
 
+    if TYPE_CHECKING:
+        # This makes e.g. `User(first_name="foo")` not fail typecheck.
+        # The constructor added by SQLAlchemy takes **kwargs and without it,
+        # the check would default to object.__init__ which takes no arguments.
+        def __init__(self, **kwargs): ...
+
     @classmethod
     def get(cls, oid, is_deleted: bool | None = None) -> Self | None:
         """Get an object based on its primary key.
